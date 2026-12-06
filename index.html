@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Excellence Académique — Centre de formation informatique et numérique</title>
+<meta name="description" content="Formations en informatique, bureautique, outils numériques et programmation, en ligne ou à domicile.">
+<style>
+:root{--navy:#0b1f4d;--blue:#1f5bff;--bg:#f5f7fb;--card:#fff;--text:#14203d;--muted:#5b6784;--line:#dce2ee;--hero1:#0b1f4d;--hero2:#1f5bff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--card:#161d30;--text:#eef1f9;--muted:#a0abc6;--line:#2a3452;--navy:#8fb0ff;--blue:#5b8dff;--hero1:#0a1736;--hero2:#1f4fd0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1220;--card:#161d30;--text:#eef1f9;--muted:#a0abc6;--line:#2a3452;--navy:#8fb0ff;--blue:#5b8dff;--hero1:#0a1736;--hero2:#1f4fd0;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:inherit}.w{max-width:1040px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px}
+.logo{font-weight:800;color:var(--navy);text-decoration:none;letter-spacing:.02em;font-size:.98rem}
+.links{display:flex;gap:16px;font-size:.92rem;overflow-x:auto}.links a{text-decoration:none;color:var(--muted);white-space:nowrap}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:.97rem;background:var(--blue);color:#fff;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;border:1.5px solid #fff}.btn.s{padding:9px 14px;font-size:.88rem}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:56px 0 60px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.15;margin:0 0 14px;max-width:640px}
+.hero p{max-width:600px;opacity:.92;margin:0 0 22px}.hero .b{display:flex;gap:12px;flex-wrap:wrap}
+.tag{font-size:.82rem;opacity:.8;margin-bottom:10px;letter-spacing:.06em}
+section{padding:46px 0}h2{font-size:1.5rem;margin:0 0 6px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 22px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.c h3{margin:0 0 6px;font-size:1rem}.c p{margin:0;color:var(--muted);font-size:.9rem}
+.ic{width:38px;height:38px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:7px 14px;font-size:.88rem;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cat{font-size:.78rem;color:var(--blue);font-weight:700;margin-bottom:4px}
+.meta{font-size:.82rem;color:var(--muted);margin:6px 0 12px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.price b{font-size:1.5rem;color:var(--navy);display:block}
+.step{counter-increment:s}.step::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--bg);font-weight:800;margin-bottom:8px}
+.steps{counter-reset:s}
+.cta{background:var(--navy);color:var(--bg);text-align:center;border-radius:16px;padding:34px 18px}
+.cta h2{color:inherit}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;font:inherit;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}
+.r2{display:grid;gap:0 14px;grid-template-columns:1fr 1fr}@media(max-width:560px){.r2{grid-template-columns:1fr}.links{display:none}}
+.err{color:#d23b3b;font-size:.82rem;min-height:1em}
+#ok{display:none}.rc div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.rc b{text-align:right}
+footer{background:var(--hero1);color:#dfe6fa;padding:30px 0;font-size:.9rem}footer a{color:#fff}
+.note{font-size:.82rem;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="#top">EXCELLENCE ACADÉMIQUE</a>
+<div class="links"><a href="#formations">Formations</a><a href="#tarifs">Tarifs</a><a href="#niveaux">Niveaux</a><a href="#contact">Contact</a></div>
+<a class="btn s" href="#inscription">S’inscrire</a></div></nav>
+
+<header class="hero" id="top"><div class="w">
+<div class="tag">CENTRE DE FORMATION · INFORMATIQUE · BUREAUTIQUE · NUMÉRIQUE</div>
+<h1>Formez-vous aujourd’hui pour réussir demain.</h1>
+<p>Excellence Académique vous accompagne dans le développement de vos compétences informatiques et numériques grâce à des formations pratiques, accessibles et adaptées à vos objectifs professionnels.</p>
+<div class="b"><a class="btn" href="#formations" style="background:#fff;color:#0b1f4d">Découvrir nos formations</a><a class="btn o" href="#inscription">Commencer mon inscription</a></div>
+<p style="margin:20px 0 0;font-size:.9rem;opacity:.85">Développez vos compétences, construisez votre avenir.</p>
+</div></header>
+
+<section><div class="w"><h2>Pourquoi choisir Excellence Académique ?</h2><p class="sub">Une formation concrète, avec un suivi personnalisé.</p>
+<div class="g">
+<div class="c"><div class="ic">1</div><h3>Formations pratiques</h3><p>Apprenez en manipulant, avec des exercices adaptés.</p></div>
+<div class="c"><div class="ic">2</div><h3>Accompagnement personnalisé</h3><p>Un suivi individuel de chaque apprenant.</p></div>
+<div class="c"><div class="ic">3</div><h3>En ligne ou à domicile</h3><p>Choisissez la modalité qui vous convient.</p></div>
+<div class="c"><div class="ic">4</div><h3>Horaires flexibles</h3><p>Deux séances par semaine, planning adapté à votre disponibilité.</p></div>
+</div></div></section>
+
+<section class="alt" id="formations"><div class="w"><h2>Nos formations</h2><p class="sub">Filtrez par catégorie, puis inscrivez-vous en un clic.</p>
+<div class="chips" id="chips"></div><div class="g" id="fg"></div></div></section>
+
+<section id="niveaux"><div class="w"><h2>Trois niveaux</h2><p class="sub">Deux séances par semaine, jours et horaires à convenir avec le formateur.</p>
+<div class="g">
+<div class="c"><h3>Débutant</h3><p>Séances de 1 h 30 · 3 heures par semaine</p></div>
+<div class="c"><h3>Intermédiaire</h3><p>Séances de 1 h 30 · 3 heures par semaine</p></div>
+<div class="c"><h3>Perfectionnement</h3><p>Séances de 2 h · 4 heures par semaine</p></div>
+</div></div></section>
+
+<section class="alt" id="tarifs"><div class="w"><h2>Tarifs</h2><p class="sub">Paiement direct par Wave au 77 627 06 49.</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+<div class="c price"><h3>En ligne</h3><p>Inscription</p><b>10 000 FCFA</b><p>Mensualité</p><b>10 000 FCFA</b></div>
+<div class="c price"><h3>À domicile</h3><p>Inscription</p><b>40 000 FCFA</b><p>Mensualité</p><b>35 000 FCFA</b></div>
+</div></div></section>
+
+<section><div class="w"><h2>Comment ça fonctionne ?</h2><p class="sub">Quatre étapes simples.</p>
+<div class="g steps">
+<div class="c step"><h3>Choisir une formation</h3></div><div class="c step"><h3>Remplir le formulaire</h3></div>
+<div class="c step"><h3>Confirmer et payer</h3></div><div class="c step"><h3>Commencer à apprendre</h3></div>
+</div></div></section>
+
+<section class="alt"><div class="w"><h2>Témoignages</h2><p class="sub">Les témoignages de nos apprenants seront publiés ici dès qu’ils seront disponibles.</p></div></section>
+
+<section id="inscription"><div class="w"><div class="cta"><h2>Votre avenir professionnel commence ici.</h2><p style="margin:0">Rejoignez Excellence Académique.</p></div>
+<div class="c" style="margin-top:22px;max-width:640px;margin-inline:auto">
+<h2 style="font-size:1.25rem">Fiche d’inscription</h2>
+<form id="f" novalidate>
+<div class="r2"><div><label for="nom">Nom</label><input id="nom" autocomplete="family-name"><div class="err" id="e-nom"></div></div>
+<div><label for="pre">Prénom</label><input id="pre" autocomplete="given-name"><div class="err" id="e-pre"></div></div>
+<div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel"><div class="err" id="e-tel"></div></div>
+<div><label for="mail">E-mail (facultatif)</label><input id="mail" inputmode="email" autocomplete="email"><div class="err" id="e-mail"></div></div>
+<div><label for="ville">Ville</label><input id="ville" autocomplete="address-level2"></div>
+<div><label for="form">Formation souhaitée</label><select id="form"></select></div>
+<div><label for="niv">Niveau</label><select id="niv"><option>Débutant</option><option>Intermédiaire</option><option>Perfectionnement</option></select></div>
+<div><label for="mod">Modalité</label><select id="mod"><option>En ligne</option><option>À domicile</option></select></div></div>
+<label for="dispo">Disponibilités</label><input id="dispo" placeholder="Ex. mardi et jeudi, après 17 h">
+<label for="obj">Objectifs de formation</label><textarea id="obj" rows="2"></textarea>
+<label for="exp">Expérience préalable</label><input id="exp" placeholder="Aucune, notions de base…">
+<button class="btn" style="width:100%;margin-top:18px" type="submit">Valider ma demande</button>
+</form>
+<div id="ok"><h3 style="color:var(--blue);margin:0 0 4px">✓ Demande prête — dossier <span id="dos"></span></h3>
+<p class="sub" style="margin:0 0 10px">Envoyez votre fiche, puis payez les frais d’inscription par Wave au <b>77 627 06 49</b>. Votre inscription sera confirmée après vérification.</p>
+<div class="rc" id="rc"></div>
+<button class="btn" id="wa" style="width:100%;margin-top:14px">Envoyer par WhatsApp</button>
+<button class="btn" id="em" style="width:100%;margin-top:8px;background:var(--navy);color:var(--bg)">Envoyer par e-mail</button></div>
+</div></div></section>
+
+<footer id="contact"><div class="w"><b>EXCELLENCE ACADÉMIQUE</b><br>Centre de formation informatique, bureautique et compétences numériques.<br><br>
+WhatsApp / Wave : <a href="https://wa.me/221776270649">77 627 06 49</a><br>E-mail : <a href="mailto:mbaye.ndiaye.informaticien@gmail.com">mbaye.ndiaye.informaticien@gmail.com</a></div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var D={"Informatique générale":["Initiation à l’informatique","Utilisation de Windows","Gestion des fichiers et dossiers","Utilisation d’Internet","Messagerie électronique","Sécurité informatique de base"],
+"Bureautique":["Microsoft Word","Microsoft Excel","Microsoft PowerPoint","Microsoft Office","Initiation à la bureautique"],
+"Outils numériques":["Canva","Présentations professionnelles","Documents numériques","Outils de collaboration en ligne"],
+"Programmation":["Algorithmique","Langage C","HTML et CSS","JavaScript","PHP","Bases de données et SQL","Java","Développement web"]};
+var cur="Toutes",fg=$('fg'),ch=$('chips'),sel=$('form');
+function chips(){ch.textContent='';["Toutes"].concat(Object.keys(D)).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip'+(k===cur?' on':'');b.textContent=k;b.onclick=function(){cur=k;chips();cards()};ch.appendChild(b)})}
+function cards(){fg.textContent='';Object.keys(D).forEach(function(k){if(cur!=="Toutes"&&cur!==k)return;D[k].forEach(function(n){
+var c=document.createElement('div');c.className='c';
+var a=document.createElement('div');a.className='cat';a.textContent=k;
+var h=document.createElement('h3');h.textContent=n;
+var m=document.createElement('div');m.className='meta';m.textContent='3 niveaux · En ligne ou à domicile';
+var b=document.createElement('a');b.className='btn s';b.href='#inscription';b.textContent='S’inscrire';b.onclick=function(){sel.value=n};
+c.append(a,h,m,b);fg.appendChild(c)})})}
+Object.keys(D).forEach(function(k){D[k].forEach(function(n){var o=document.createElement('option');o.textContent=n;sel.appendChild(o)})});
+chips();cards();
+var txt='';
+function v(i){return $(i).value.trim()}function er(i,m){$('e-'+i).textContent=m||''}
+$('f').addEventListener('submit',function(e){e.preventDefault();
+var ok=true;['nom','pre','tel','mail'].forEach(function(i){er(i)});
+if(v('nom').length<2){er('nom','Requis');ok=false}
+if(v('pre').length<2){er('pre','Requis');ok=false}
+if(v('tel').replace(/\D/g,'').length<8){er('tel','Numéro invalide');ok=false}
+if(v('mail')&&!/^\S+@\S+\.\S+$/.test(v('mail'))){er('mail','E-mail invalide');ok=false}
+if(!ok)return;
+var local='EA-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+var body={nom:v('nom'),prenom:v('pre'),telephone:v('tel'),email:v('mail'),ville:v('ville'),formation:v('form'),niveau:v('niv'),modalite:v('mod'),disponibilites:v('dispo'),objectifs:v('obj'),experience:v('exp')};
+var btn=e.submitter;if(btn){btn.disabled=true;btn.textContent='Envoi…'}
+fetch('/api/inscriptions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){run(j.dossier)}).catch(function(){run(local)});
+function run(dos){
+var P={'En ligne':['10 000','10 000'],'À domicile':['40 000','35 000']}[v('mod')];
+var rows=[['Nom',v('nom')],['Prénom',v('pre')],['Téléphone',v('tel')]];
+if(v('mail'))rows.push(['E-mail',v('mail')]);
+if(v('ville'))rows.push(['Ville',v('ville')]);
+rows.push(['Formation',v('form')],['Niveau',v('niv')],['Modalité',v('mod')]);
+if(v('dispo'))rows.push(['Disponibilités',v('dispo')]);
+if(v('obj'))rows.push(['Objectifs',v('obj')]);
+if(v('exp'))rows.push(['Expérience',v('exp')]);
+rows.push(['Inscription',P[0]+' FCFA'],['Mensualité',P[1]+' FCFA']);
+var rc=$('rc');rc.textContent='';
+rows.forEach(function(x){var d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=x[0];b.textContent=x[1];d.append(a,b);rc.appendChild(d)});
+$('dos').textContent=dos;
+txt='EXCELLENCE ACADÉMIQUE — DEMANDE D’INSCRIPTION\nDossier : '+dos+'\n'+rows.map(function(x){return x[0]+' : '+x[1]}).join('\n')+'\n\nPaiement par Wave : 77 627 06 49';
+$('f').style.display='none';$('ok').style.display='block';$('ok').scrollIntoView();}});
+$('wa').onclick=function(){window.open('https://wa.me/221776270649?text='+encodeURIComponent(txt),'_blank')};
+$('em').onclick=function(){location.href='mailto:mbaye.ndiaye.informaticien@gmail.com?subject='+encodeURIComponent('Inscription Excellence Académique')+'&body='+encodeURIComponent(txt)};
+})();
+</script>
+</body>
+</html>

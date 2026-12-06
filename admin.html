@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Administration — Excellence Académique</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#14203d;--muted:#5b6784;--line:#dce2ee;--blue:#1f5bff;--navy:#0b1f4d;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1220;--card:#161d30;--text:#eef1f9;--muted:#a0abc6;--line:#2a3452;--blue:#5b8dff;--navy:#8fb0ff;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:16px}
+.w{max-width:1100px;margin:0 auto}h1{font-size:1.2rem;color:var(--navy);margin:0 0 14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+input,select,button{font:inherit;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+button{background:var(--blue);color:#fff;border:0;font-weight:700;cursor:pointer}button.o{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.err{color:#d23b3b;margin-top:8px}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.87rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;white-space:nowrap}
+.m{color:var(--muted);font-size:.85rem}
+</style></head><body><div class="w">
+<h1>Administration — Excellence Académique</h1>
+<div class="c" id="lg"><div class="bar"><input id="pw" type="password" placeholder="Mot de passe administrateur" autocomplete="current-password"><button id="go">Se connecter</button></div><div class="err" id="le"></div></div>
+<div class="c" id="ad" style="display:none">
+<div class="bar"><select id="fs"><option value="">Tous les statuts</option></select><button class="o" id="rf">Actualiser</button><button class="o" id="ex">Exporter CSV</button><button class="o" id="out">Déconnexion</button><span class="m" id="ct"></span></div>
+<div class="t"><table><thead><tr><th>Dossier</th><th>Date</th><th>Nom</th><th>Contact</th><th>Formation</th><th>Niveau / Modalité</th><th>Statut</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="err" id="ae"></div></div></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},T=null;
+try{T=sessionStorage.getItem('ea_t')}catch(e){}
+function api(p,o){o=o||{};o.headers=Object.assign({'Content-Type':'application/json','Authorization':'Bearer '+T},o.headers||{});return fetch(p,o).then(function(r){if(r.status===401){out();throw new Error('Session expirée')}return r})}
+function out(){T=null;try{sessionStorage.removeItem('ea_t')}catch(e){}$('ad').style.display='none';$('lg').style.display='block'}
+function td(tr,t){var c=document.createElement('td');c.textContent=t;tr.appendChild(c);return c}
+function load(){$('ae').textContent='';var s=$('fs').value;api('/api/admin/inscriptions'+(s?'?statut='+encodeURIComponent(s):'')).then(function(r){return r.json()}).then(function(j){
+if($('fs').options.length===1)j.statuts.forEach(function(x){var o=document.createElement('option');o.textContent=x;$('fs').appendChild(o)});
+var tb=$('tb');tb.textContent='';$('ct').textContent=j.rows.length+' inscription(s)';
+j.rows.forEach(function(r){var tr=document.createElement('tr');td(tr,r.dossier);td(tr,new Date(r.created_at).toLocaleDateString('fr-FR'));td(tr,r.prenom+' '+r.nom);td(tr,r.telephone+(r.email?' · '+r.email:'')+(r.ville?' · '+r.ville:''));td(tr,r.formation);td(tr,r.niveau+' · '+r.modalite);
+var c=document.createElement('td'),sel=document.createElement('select');j.statuts.forEach(function(x){var o=document.createElement('option');o.textContent=x;if(x===r.statut)o.selected=true;sel.appendChild(o)});
+sel.onchange=function(){api('/api/admin/inscriptions/'+r.id,{method:'PATCH',body:JSON.stringify({statut:sel.value})}).then(function(x){if(!x.ok)$('ae').textContent='Mise à jour impossible'})};
+c.appendChild(sel);tr.appendChild(c);tb.appendChild(tr)})}).catch(function(e){$('ae').textContent=e.message})}
+function show(){$('lg').style.display='none';$('ad').style.display='block';load()}
+$('go').onclick=function(){$('le').textContent='';fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Erreur');return j})}).then(function(j){T=j.token;try{sessionStorage.setItem('ea_t',T)}catch(e){}$('pw').value='';show()}).catch(function(e){$('le').textContent=e.message})};
+$('pw').onkeydown=function(e){if(e.key==='Enter')$('go').click()};
+$('rf').onclick=load;$('fs').onchange=load;$('out').onclick=out;
+$('ex').onclick=function(){api('/api/admin/export.csv').then(function(r){return r.blob()}).then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='inscriptions.csv';document.body.appendChild(a);a.click();a.remove()})};
+if(T)show();})();
+</script></body></html>
